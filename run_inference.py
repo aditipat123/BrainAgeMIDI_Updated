@@ -44,11 +44,11 @@ if __name__ == "__main__":
     parser.add_argument('--csv_file', type=str, required=True)
     parser.add_argument('--project_name', type=str, required=True)
     parser.add_argument('--save_dir', type =str, required=False)
-    parser.add_argument('--redo', type= bool, action='store_true', default=False)
+    parser.add_argument('--redo', action='store_true', default=False)
     args = parser.parse_args()
     
     if not os.path.exists('./{}'.format(args.project_name)) or args.redo:
-        os.mkdir('./{}'.format(args.project_name), exist_ok = True)
+        os.makedirs('./{}'.format(args.project_name), exist_ok = True)
     else:
         raise ValueError('project name {} aready used'.format(args.project_name))
     if args.gpu:

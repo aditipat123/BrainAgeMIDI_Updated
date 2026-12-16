@@ -2,7 +2,7 @@ import numpy as np
 import nibabel as nib
 import monai
 from monai.transforms import (
-    AddChannel, 
+    EnsureChannelFirst, 
     Resize,
     Spacing,
     ResizeWithPadOrCrop
@@ -222,7 +222,7 @@ def preprocess(input_path, use_gpu=False, save_path="final_padded.nii", skull_st
     orig_nii = nib.load(crop_input_path)
     orig_arr, orig_affine = np.asarray(orig_nii.dataobj), orig_nii.affine
     reoriented_arr, reoriented_affine, *_ = reorder_voxels(orig_arr, orig_affine, 'RAS')
-    reoriented_arr = AddChannel()(reoriented_arr)
+    reoriented_arr = EnsureChannelFirst(channel_dim="no_channel")(reoriented_arr)
     resampled_arr =  Spacing(pixdim=(1.4, 1.4, 1.4), mode='bilinear')(reoriented_arr, reoriented_affine)[0]
 
     pad_size = 130
